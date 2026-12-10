@@ -1980,3 +1980,8 @@ body.compare-mode #toolbar button {
   opacity: 0.35;
   cursor: not-allowed;
 }
+#tree-view svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
