@@ -1,7 +1,7 @@
-import { colorForPOS, fitTreeToView} from './treeUtils.js';
+import { colorForPOS, fitTreeToView } from './treeUtils.js';
 import { handleWordClick, moveWordToRoot, disconnectWord } from '../ui/sentenceDisplay.js'
 import { setupWordHoverSync } from './hoverSync.js';
-import { applyRelationChange, parseRelation, buildMenuItems, buildSuffixMenuItems, labelForMain,labelForSuffix } from '../relation/relationTool.js';
+import { applyRelationChange, parseRelation, buildMenuItems, buildSuffixMenuItems, labelForMain, labelForSuffix } from '../relation/relationTool.js';
 
 window.selectedWordId = null; // keeps track of first clicked node
 /**
@@ -17,9 +17,9 @@ window.selectedWordId = null; // keeps track of first clicked node
  */
 export function createNodeHierarchy(sentenceId) {
   const previousTransform = window.svg
-  ? d3.zoomTransform(window.svg.node())
-  : null;
-  
+    ? d3.zoomTransform(window.svg.node())
+    : null;
+
   if (!window.treebankData || !Array.isArray(window.treebankData)) {
     console.warn("No treebank data found.");
     return;
@@ -51,7 +51,7 @@ export function createNodeHierarchy(sentenceId) {
 
   // Generate a hierarchical layout from the flat data
   const rootHierarchy = buildHierarchy(idParentPairs);
-  
+
   let maxMainX = 0;
   rootHierarchy.children?.forEach(child => {
     if (!child.data.isForestRoot) {
@@ -78,10 +78,10 @@ export function createNodeHierarchy(sentenceId) {
 
     // Shift forest subtree to the right of the main tree
     child.each(n => {
-      n.x += currentForestX + 10; 
+      n.x += currentForestX + 10;
       n.y += 0;
     });
-  
+
     // Measure width of the forest subtree
     const forestXs = [];
     child.each(n => forestXs.push(n.x));
@@ -137,20 +137,20 @@ export function createNodeHierarchy(sentenceId) {
   const width = container.clientWidth;
   const height = container.clientHeight;
   svg.attr('width', width)
-     .attr('height', height)
-     .attr('viewBox', [0, 0, width, height])
-     .attr('preserveAspectRatio', 'xMidYMid meet');
+    .attr('height', height)
+    .attr('viewBox', [0, 0, width, height])
+    .attr('preserveAspectRatio', 'xMidYMid meet');
 
   // Margins prevent content from touching the edges
   window.margin = { top: 40, right: 40, bottom: 40, left: 40 };
 
   // Create main group (g) which supports zoom/pan transformations
   window.g = svg.append('g')
-               .attr('transform', `translate(${margin.left},${margin.top})`);
+    .attr('transform', `translate(${margin.left},${margin.top})`);
 
   // gx is the inner drawing group containing links and nodes
   window.gx = g.append('g');
-  
+
   // Apply previous node positions if they exist
   rootHierarchy.each(d => {
     if (!window.prevNodePositions) return;
@@ -165,28 +165,28 @@ export function createNodeHierarchy(sentenceId) {
   // Get errors only if we are comparing
   const errorIds = (window.isComparing) ? getErrorsForCurrentSentence() : [];
   // Draw visual elements (edges and nodes)
-  drawLinks(gx, rootHierarchy, idParentPairs,errorIds, window.isComparing);
-  drawNodes(gx, rootHierarchy,errorIds, window.isComparing);
+  drawLinks(gx, rootHierarchy, idParentPairs, errorIds, window.isComparing);
+  drawNodes(gx, rootHierarchy, errorIds, window.isComparing);
 
-const nodes = document.querySelectorAll(".node");
-nodes.forEach(node => {
-  node.addEventListener("click", (event) => {
-    if (window.isComparing) return; // read-only in compare mode
-    const wordText = node.textContent || "";
-    const prevTransform = window.svg ? d3.zoomTransform(window.svg.node()) : null;
-    handleWordClick(event, node.id, wordText);
-    if (window.svg && window.zoom && prevTransform) {
-      window.svg.call(window.zoom.transform, prevTransform);
-    }
-  });
+  const nodes = document.querySelectorAll(".node");
+  nodes.forEach(node => {
+    node.addEventListener("click", (event) => {
+      if (window.isComparing) return; // read-only in compare mode
+      const wordText = node.textContent || "";
+      const prevTransform = window.svg ? d3.zoomTransform(window.svg.node()) : null;
+      handleWordClick(event, node.id, wordText);
+      if (window.svg && window.zoom && prevTransform) {
+        window.svg.call(window.zoom.transform, prevTransform);
+      }
+    });
 
-  node.addEventListener("contextmenu", (event) => {
-    if (window.isComparing) { event.preventDefault(); return; } // read-only in compare mode
-    event.preventDefault();
-    event.stopPropagation();
-    openNodeContextMenu(event, node.id);
+    node.addEventListener("contextmenu", (event) => {
+      if (window.isComparing) { event.preventDefault(); return; } // read-only in compare mode
+      event.preventDefault();
+      event.stopPropagation();
+      openNodeContextMenu(event, node.id);
+    });
   });
-});
 
   // Enable zooming and panning with safe scale limits
   window.zoom = d3.zoom()
@@ -220,13 +220,13 @@ nodes.forEach(node => {
 }
 
 function getErrorsForCurrentSentence() {
-    if (!isComparing || !window.allComparisonResults) return [];
+  if (!isComparing || !window.allComparisonResults) return [];
 
-    // sentenceId must match the index in your comparison array
-    const currentSentenceData = window.allComparisonResults[window.currentIndex-1]; 
-    if (!currentSentenceData) return [];
+  // sentenceId must match the index in your comparison array
+  const currentSentenceData = window.allComparisonResults[window.currentIndex - 1];
+  if (!currentSentenceData) return [];
 
-    // CASE 1: The entire sentence is missing
+  // CASE 1: The entire sentence is missing
   if (currentSentenceData.missing || currentSentenceData.words.length === 0) {
     return window.idParentPairs.map(word => ({
       id: word.id,
@@ -243,8 +243,8 @@ function getErrorsForCurrentSentence() {
     } else {
       if (w.gold?.head !== w.review?.head) types.push("head");
       if (w.diff?.relation) types.push("relation");
-      if (w.diff?.postag)   types.push("postag");
-      if (w.diff?.lemma)    types.push("lemma");
+      if (w.diff?.postag) types.push("postag");
+      if (w.diff?.lemma) types.push("lemma");
     }
 
     return {
@@ -659,28 +659,28 @@ export function drawNodes(gx, rootHierarchy, errorIds = [], isStudentTree) {
     .attr('class', d => {
       if (isStudentTree) {
         // Find the error object for this specific node
-      const errorEntry = errorIds.find(word => word.id === d.data.id);
+        const errorEntry = errorIds.find(word => word.id === d.data.id);
 
-      if (errorEntry) {
-        if (errorEntry.errorTypes.includes("lemma")) {
-          return "err-lemma";
+        if (errorEntry) {
+          if (errorEntry.errorTypes.includes("lemma")) {
+            return "err-lemma";
+          }
         }
+        // No error found
+        return "node";
       }
-      // No error found
-      return "node";
-      }
-    return "node"
-  })
-  
+      return "node"
+    })
+
   // First add the word form text (so we can measure it for the background rect)
   nodes.append('text')
     .attr('dy', 4)
     .attr('text-anchor', 'middle')
-    .style('font-family', 'sans-serif')
-    .style('font-size', '14px')
+    .style('font-family', '"Gentium Book Plus", "Noto Serif", serif')
+    .style('font-size', '16px')    
     .style('fill', d => colorForPOS(d.data))
     .text(d => d.data.form)
-    .each(function() {
+    .each(function () {
       // Measure the text and insert a rect *behind* it
       const bbox = this.getBBox();
       const isError = d3.select(this.parentNode).classed('err-lemma'); // Check if text has error class
@@ -697,7 +697,7 @@ export function drawNodes(gx, rootHierarchy, errorIds = [], isStudentTree) {
 
 
   // Add POS tag label below the word form (skip [ROOT] node and nodes without a postag)
-   // Add POS tag label below the word form (compare/gold-standard mode only)
+  // Add POS tag label below the word form (compare/gold-standard mode only)
   const isCompareMode = !!document.getElementById('sandbox-a') || !!window.isComparing;
 
   if (isCompareMode) {
@@ -706,25 +706,25 @@ export function drawNodes(gx, rootHierarchy, errorIds = [], isStudentTree) {
       .attr('dy', -10)
       .attr('text-anchor', 'middle')
       .attr('class', d => {
-            let classList = "postag-label";
+        let classList = "postag-label";
 
-            if (isStudentTree) {
-              // Look for the error entry for the CHILD of this link
-              const errorEntry = errorIds.find(word => word.id === d.data.id);
-              if (errorEntry && errorEntry.errorTypes.includes("postag")) {
-                classList += " err-postag";
-              }
-            }
+        if (isStudentTree) {
+          // Look for the error entry for the CHILD of this link
+          const errorEntry = errorIds.find(word => word.id === d.data.id);
+          if (errorEntry && errorEntry.errorTypes.includes("postag")) {
+            classList += " err-postag";
+          }
+        }
 
-            return classList;
-          })
+        return classList;
+      })
       .style('font-family', 'sans-serif')
       .style('font-size', '10px')
       .style('fill', d => colorForPOS(d.data))
       .style('opacity', 0.75)
       .text(d => d.data.postag)
       // Add the background rectangle
-      .each(function() {
+      .each(function () {
         // Measure the text and insert a rect *behind* it
         const bbox = this.getBBox();
         const isError = d3.select(this).classed('err-postag'); // Check if text has error class
@@ -739,7 +739,7 @@ export function drawNodes(gx, rootHierarchy, errorIds = [], isStudentTree) {
           .attr('class', 'text-bg')
           .attr('class', isError ? 'text-bg err-bg' : 'text-bg'); // Add err-bg class if error
       });
-    }
+  }
 }
 
 /**
@@ -830,7 +830,7 @@ export function drawLinks(gx, rootHierarchy, idParentPairs, errorIds, isStudentT
           const x0123 = x012 + (x123 - x012) * t;
           const y0123 = y012 + (y123 - y012) * t;
           return {
-            left:  [x0, y0, x01, y01, x012, y012, x0123, y0123],
+            left: [x0, y0, x01, y01, x012, y012, x0123, y0123],
             right: [x0123, y0123, x123, y123, x23, y23, x3, y3]
           };
         }
@@ -849,14 +849,14 @@ export function drawLinks(gx, rootHierarchy, idParentPairs, errorIds, isStudentT
         // --- Compute actual label coordinates at tLabel ---
         const t = tLabel;
         const labelX = Math.pow(1 - t, 3) * source.x +
-                  3 * Math.pow(1 - t, 2) * t * c1x +
-                  3 * (1 - t) * Math.pow(t, 2) * c2x +
-                  Math.pow(t, 3) * target.x;
+          3 * Math.pow(1 - t, 2) * t * c1x +
+          3 * (1 - t) * Math.pow(t, 2) * c2x +
+          Math.pow(t, 3) * target.x;
 
         const labelY = Math.pow(1 - t, 3) * source.y +
-                  3 * Math.pow(1 - t, 2) * t * c1y +
-                  3 * (1 - t) * Math.pow(t, 2) * c2y +
-                  Math.pow(t, 3) * target.y;
+          3 * Math.pow(1 - t, 2) * t * c1y +
+          3 * (1 - t) * Math.pow(t, 2) * c2y +
+          Math.pow(t, 3) * target.y;
 
         return {
           part1: `M${beforeGap[0]},${beforeGap[1]} C${beforeGap[2]},${beforeGap[3]} ${beforeGap[4]},${beforeGap[5]} ${beforeGap[6]},${beforeGap[7]}`,
@@ -867,7 +867,7 @@ export function drawLinks(gx, rootHierarchy, idParentPairs, errorIds, isStudentT
       }
 
       const startGeom = buildGeometry(true);
-      const endGeom   = buildGeometry(false);
+      const endGeom = buildGeometry(false);
 
       // --- Draw first segment (parent → before label) ---
       group.append("path")
@@ -930,7 +930,7 @@ export function drawLinks(gx, rootHierarchy, idParentPairs, errorIds, isStudentT
     });
 
   // Rebuild label background rectangles after text exists
-  gx.selectAll(".link-group text").each(function() {
+  gx.selectAll(".link-group text").each(function () {
     const oldRect = this.parentNode.querySelector("rect");
     if (oldRect) oldRect.remove();
 
@@ -959,14 +959,14 @@ export function drawLinks(gx, rootHierarchy, idParentPairs, errorIds, isStudentT
  * @returns {} 
  */
 export function hideTree() {
-    d3.select('#sandbox svg').style("display", "none");
-    document.getElementById("selection-options").style.display = 'none';
-    document.getElementById("compact").style.display = 'none';
-    document.getElementById("expand").style.display = 'none';
-    document.getElementById("focus-root").style.display = 'none';
-    document.getElementById("focus-selection").style.display = 'none';
-    document.getElementById("center").style.display = 'none';
-    document.getElementById("sandbox").style.overflowY = 'auto';
+  d3.select('#sandbox svg').style("display", "none");
+  document.getElementById("selection-options").style.display = 'none';
+  document.getElementById("compact").style.display = 'none';
+  document.getElementById("expand").style.display = 'none';
+  document.getElementById("focus-root").style.display = 'none';
+  document.getElementById("focus-selection").style.display = 'none';
+  document.getElementById("center").style.display = 'none';
+  document.getElementById("sandbox").style.overflowY = 'auto';
 }
 
 /**
@@ -979,12 +979,12 @@ export function hideTree() {
  * @returns {} 
  */
 export function displayTree() {
-    d3.select('#sandbox svg').style("display", "flex");
-    document.getElementById("selection-options").style.display = 'flex';
-    document.getElementById("compact").style.display = 'flex';
-    document.getElementById("expand").style.display = 'flex';
-    document.getElementById("focus-root").style.display = 'flex';
-    document.getElementById("focus-selection").style.display = 'flex';
-    document.getElementById("center").style.display = 'flex';
-    document.getElementById("sandbox").style.overflowY = '';
+  d3.select('#sandbox svg').style("display", "flex");
+  document.getElementById("selection-options").style.display = 'flex';
+  document.getElementById("compact").style.display = 'flex';
+  document.getElementById("expand").style.display = 'flex';
+  document.getElementById("focus-root").style.display = 'flex';
+  document.getElementById("focus-selection").style.display = 'flex';
+  document.getElementById("center").style.display = 'flex';
+  document.getElementById("sandbox").style.overflowY = '';
 }

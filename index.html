@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="inputPage.css">
   <title>Arethusa Lite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif:wght@400;500;700&display=swap"
+    rel="stylesheet">
 </head>
 
 <body>
@@ -17,7 +22,8 @@
     <div id="input-container">
       <p>Input Text</p>
       <div class="input-box">
-        <textarea class="input-text" title="Input Text" id="input-text" rows="10" cols="55" placeholder="Enter the text you want to treebank..." font="Arial"></textarea>
+        <textarea class="input-text" title="Input Text" id="input-text" rows="10" cols="55"
+          placeholder="Enter the text you want to treebank..." font="Arial"></textarea>
       </div>
       <div id="upload-XML">
         <p>Upload Base XML Treebank</p>
@@ -59,7 +65,8 @@
           <div id="tagset-selector-root"></div>
           <p>Enter your own Tokenization Service URL:</p>
           <div id="alternativeTokenizer" class="tokenizer-box">
-            <textarea id="tokenizer-URL" class="tokenizer-input" type="url" rows="1" cols="50" placeholder="Enter Custom Tokenizer URL..."></textarea>
+            <textarea id="tokenizer-URL" class="tokenizer-input" type="url" rows="1" cols="50"
+              placeholder="Enter Custom Tokenizer URL..."></textarea>
             <button id="saveTokenizer" class="save-default-btn">Save</button>
             <button id="resetTokenizer" class="save-default-btn">Reset</button>
           </div>
@@ -90,7 +97,8 @@
             </label>
             <span class="file-name" id="file-name-b">No file chosen</span>
           </div>
-          <button class="compare-btn" id="compareBtn" type="button" title="Compare Trees" aria-label="Compare Trees">Compare</button>
+          <button class="compare-btn" id="compareBtn" type="button" title="Compare Trees"
+            aria-label="Compare Trees">Compare</button>
         </div>
       </div>
     </div>
@@ -100,4 +108,5 @@
 </body>
 <script type="module" src="./app/treebanking/input/input.js"></script>
 <script type="module" src="./app/treebanking/input/compare.js"></script>
+
 </html>

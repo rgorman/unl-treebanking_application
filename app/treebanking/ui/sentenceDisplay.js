@@ -34,41 +34,41 @@ export function updateTreebankSelectionBanner() {
   clearTreebankSelectionBanner();
   const sentences = Array.isArray(window.treebankData) ? window.treebankData : [];
   const currentSentence = sentences.find(s => s.id === String(window.currentIndex));
-  const rowEl    = document.getElementById("treebank-selected-node");
+  const rowEl = document.getElementById("treebank-selected-node");
 
   const tokens = document.querySelectorAll(".token");
-  tokens.forEach((token)=> {
+  tokens.forEach((token) => {
     const word = currentSentence?.words?.find(w => String(w.id) === String(token.getAttribute("data-word-id")));
-   if (token.classList.contains("selected")) {
-            // Build a compact meta line:  #ID · lemma · POS · relation
-  const lemma  = word._displayLemma || word.lemma || "";
-  const postag = (word._displayPostag || word.postag || "").split(/[\s-]/)[0] || "";
-  const rel    = word.relation || "";
+    if (token.classList.contains("selected")) {
+      // Build a compact meta line:  #ID · lemma · POS · relation
+      const lemma = word._displayLemma || word.lemma || "";
+      const postag = (word._displayPostag || word.postag || "").split(/[\s-]/)[0] || "";
+      const rel = word.relation || "";
 
-  const bits = [`#${word.id}`];
-  if (lemma)  bits.push(lemma);
-  if (postag) bits.push(postag);
-  if (rel)    bits.push(rel);
+      const bits = [`#${word.id}`];
+      if (lemma) bits.push(lemma);
+      if (postag) bits.push(postag);
+      if (rel) bits.push(rel);
 
 
-  const label = document.querySelector(".label");
-  const value = document.querySelector(".value");
-  if (!label || !value) return;
-  label.style.display = ("block");
-  const div = document.createElement("div");
-  const name = document.createElement("span");
-  name.textContent = `${word.form}`;
-  name.classList.add("tb-node-token");
-  //const value = document.querySelector(".value");
-  const meta = document.createElement("span");
-  meta.textContent = bits.join(" · "); 
-  div.append(name);
-  div.append(meta);
-  value.append(div);
-  rowEl.classList.remove("hidden");
+      const label = document.querySelector(".label");
+      const value = document.querySelector(".value");
+      if (!label || !value) return;
+      label.style.display = ("block");
+      const div = document.createElement("div");
+      const name = document.createElement("span");
+      name.textContent = `${word.form}`;
+      name.classList.add("tb-node-token");
+      //const value = document.querySelector(".value");
+      const meta = document.createElement("span");
+      meta.textContent = bits.join(" · ");
+      div.append(name);
+      div.append(meta);
+      value.append(div);
+      rowEl.classList.remove("hidden");
     }
   })
-  
+
 }
 
 function clearTreebankSelectionBanner() {
@@ -124,10 +124,10 @@ export async function displaySentence(index) {
   }
 
   if (!tokenizedSentence) {
-        // If the element isn't found, stop here so we don't crash the script
-        console.warn("Display target 'tokenized-sentence' not found. Waiting for DOM...");
-        return; 
-    }
+    // If the element isn't found, stop here so we don't crash the script
+    console.warn("Display target 'tokenized-sentence' not found. Waiting for DOM...");
+    return;
+  }
   // Clear previously displayed sentence text
   tokenizedSentence.textContent = '';
 
@@ -143,7 +143,7 @@ export async function displaySentence(index) {
 
   // Clear any "changing head for" banner when switching sentences
   clearTreebankSelectionBanner();
-  
+
   // Locate the sentence matching the given ID
   const sentence = data.find(s => s.id === `${index}`);
   if (!sentence) {
@@ -161,12 +161,12 @@ export async function displaySentence(index) {
     button.style.color = colorForPOS(word);   // sentence token font color
 
     // Add click interaction for Morph, Relation, and Focus modes
-    button.addEventListener("click", (event) => handleWordClick(event,word.id,word.form));
+    button.addEventListener("click", (event) => handleWordClick(event, word.id, word.form));
 
     // checks to see if it receives the select classlist?
 
     tokenizedSentence.appendChild(button);
-  }); 
+  });
 
   // Generate and display the D3 dependency tree
   createNodeHierarchy(index);
@@ -189,7 +189,7 @@ export async function displaySentence(index) {
   if (typeof window.setupWordHoverSync === 'function') {
     window.setupWordHoverSync();
   }
-  
+
   // Keep the Sentence tools panel in sync with the current sentence
   if (typeof window.refreshSentenceToolUI === 'function') {
     window.refreshSentenceToolUI();
@@ -198,7 +198,7 @@ export async function displaySentence(index) {
   if (typeof window.maybeRunMorphPreselect === "function") {
     await window.maybeRunMorphPreselect();
   }
-} 
+}
 
 // Helper function to clean and validate head IDs before assignment
 function normalizeHeadId(value) {
@@ -223,7 +223,7 @@ export function moveWordToRoot(wordId) {
   saveState();
   word.head = "0";
   word._disconnected = false;
-  word._detachedFloatingSingle = false; 
+  word._detachedFloatingSingle = false;
   triggerAutoSave();
   createNodeHierarchy(window.currentIndex);
   if (typeof window.updateXMLIfActive === 'function') window.updateXMLIfActive();
@@ -304,13 +304,13 @@ function detachOldFloatingPartner(words, dependent, newHeadId) {
  * handles changing head when two nodes are selected or displays morph info
  * if morph tab is active
  */
-export function handleWordClick(event,wordId, word) {
+export function handleWordClick(event, wordId, word) {
 
   const value = document.querySelector(".value");
   const morphBtn = document.getElementById("morph").classList.contains("active");
   const selectBtn = document.getElementById("selector").classList.contains("active");
   const relationBtn = document.getElementById("relation").classList.contains("active");
-  const atBtn       = document.getElementById("aT").classList.contains("active"); 
+  const atBtn = document.getElementById("aT").classList.contains("active");
 
   // Artificial Token mode
   if (atBtn && window.atSelectingAnchor) {
@@ -336,13 +336,13 @@ export function handleWordClick(event,wordId, word) {
   }
 
   const tokenEl = document.querySelector(`button[data-word-id="${wordId}"]`) ||
-                  document.querySelector(`.token[data-word-id="${wordId}"]`);
+    document.querySelector(`.token[data-word-id="${wordId}"]`);
   const nodeSel = (typeof d3 !== 'undefined')
     ? d3.select(`.node[id="${wordId}"]`)
     : null;
 
   const toolBody = document.getElementById('tool-body');
- 
+
   const isMultiSelect = event.ctrlKey || event.metaKey;
   const currentSentence = window.treebankData.find(s => s.id === `${window.currentIndex}`);
   const newHeadId = normalizeHeadId(wordId);
@@ -371,7 +371,7 @@ export function handleWordClick(event,wordId, word) {
     }
 
 
-    if (window.inSelection){
+    if (window.inSelection) {
       updateFoundTokens();
     }
 
@@ -381,7 +381,7 @@ export function handleWordClick(event,wordId, word) {
   }
 
   // EXECUTION PHASE (Plain click - no Ctrl)
-  
+
   // Check if we are moving a batch of searched/ctrl-clicked words
   // We look at the Set (window.batchSelection) 
   if (window.batchSelection.size > 0) {
@@ -445,7 +445,7 @@ export function handleWordClick(event,wordId, word) {
     }
     window.batchSelection.clear(); //reset the set after moving
     resetSelection();
-    return; 
+    return;
   }
 
   // Normal Single-Word Treebanking Logic
@@ -465,23 +465,23 @@ export function handleWordClick(event,wordId, word) {
   if (aboutToChangeHead) {
     if (window.isMorphActive) {
       const pinned = document.getElementById("morph-pinned");
-      const hover  = document.getElementById("morph-hover");
+      const hover = document.getElementById("morph-hover");
 
       // Keep the panel structure intact so hover rendering still has a place to go
       if (pinned) pinned.innerHTML = "";
-      if (hover)  hover.innerHTML = "";
+      if (hover) hover.innerHTML = "";
     }
 
     if (window.isRelationActive) {
       const pinned = document.getElementById("relation-pinned");
-      const hover  = document.getElementById("relation-hover");
+      const hover = document.getElementById("relation-hover");
 
-      if (pinned) pinned.innerHTML =  "";
-      if (hover)  hover.innerHTML = "";
+      if (pinned) pinned.innerHTML = "";
+      if (hover) hover.innerHTML = "";
     }
   }
 
-  
+
   //gets dependent node (first selected node)
 
   // If no dependent has been selected yet, this click is the dependent selection.
@@ -563,7 +563,7 @@ export function handleWordClick(event,wordId, word) {
   createNodeHierarchy(window.currentIndex);
 
   resetSelection();
-  }
+}
 
 // Helper Function for Batch Selection to help display all information
 function updateSidePanelsForSelection(currentSentence, fallbackWordId) {
@@ -576,7 +576,7 @@ function updateSidePanelsForSelection(currentSentence, fallbackWordId) {
     : [String(fallbackWordId)];
 
   // stable order (optional, but nice)
-  ids.sort((a,b) => Number(a) - Number(b));
+  ids.sort((a, b) => Number(a) - Number(b));
 
   const selectedWords = ids
     .map(id => currentSentence.words.find(w => String(w.id) === String(id)))
@@ -596,8 +596,8 @@ function updateSidePanelsForSelection(currentSentence, fallbackWordId) {
  * @returns {void} Runs synchronously to enable resizing interaction between sentence and tree view.
  */
 export function setupResizeHandle() {
-  const treeView     = document.getElementById('tree-view');
-  const sentenceBox  = document.getElementById('sentence');
+  const treeView = document.getElementById('tree-view');
+  const sentenceBox = document.getElementById('sentence');
   const resizeHandle = document.getElementById('resize-handle');
   if (!treeView || !sentenceBox || !resizeHandle) return;
 
@@ -665,9 +665,9 @@ function resetSelection() {
   }
 
   // Clear selection state
-  selectedWordId = null;                 
+  selectedWordId = null;
   window.currentSelectedWordId = null;
-  window._lastOpenMorphWordId = null; 
+  window._lastOpenMorphWordId = null;
 
   // If you also track this globally anywhere:
   if ("selectedWordId" in window) window.selectedWordId = null;
@@ -676,15 +676,15 @@ function resetSelection() {
   clearTreebankSelectionBanner();
   if (window.isMorphActive) {
     const pinned = document.getElementById("morph-pinned");
-    const hover  = document.getElementById("morph-hover");
+    const hover = document.getElementById("morph-hover");
     if (pinned) pinned.innerHTML = `<p style="padding:8px;">Click a word to view morphological info.</p>`;
-    if (hover)  hover.innerHTML = "";
+    if (hover) hover.innerHTML = "";
   }
   if (window.isRelationActive) {
     const pinned = document.getElementById("relation-pinned");
-    const hover  = document.getElementById("relation-hover");
+    const hover = document.getElementById("relation-hover");
     if (pinned) pinned.innerHTML = `<p style="padding:8px;">Click a word to edit its dependency relation.</p>`;
-    if (hover)  hover.innerHTML = "";
+    if (hover) hover.innerHTML = "";
   }
 }
 
@@ -729,3 +729,47 @@ export async function safeDisplaySentence(targetId, options = {}) {
   return true;
 }
 window.safeDisplaySentence = safeDisplaySentence;
+// Horizontal resize between #tree-view and #tools
+(function initPaneResize() {
+  const setup = () => {
+    const handle = document.getElementById('pane-resize-handle');
+    const body = document.getElementById('body');
+    const tools = document.getElementById('tools');
+    if (!handle || !body || !tools) return;
+
+    let isDragging = false;
+
+    handle.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      handle.classList.add('dragging');
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const bodyRect = body.getBoundingClientRect();
+      const newToolsWidth = bodyRect.right - e.clientX;
+      const minTools = 220;
+      const maxTools = bodyRect.width - 300; // keep at least 300px for the tree
+      const clamped = Math.max(minTools, Math.min(maxTools, newToolsWidth));
+      tools.style.width = `${clamped}px`;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      handle.classList.remove('dragging');
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      window.dispatchEvent(new Event('resize'));
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
